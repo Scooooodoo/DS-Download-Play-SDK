@@ -1,0 +1,93 @@
+Successful regression output, aggregated from local runs/retries.
+No physical RF or emulator boot claim.
+
+Ran 3 tests in 0.471s
+OK
+Ran 2 tests in 3.220s
+PASS Download Play package CRCs/ranges/truncation, 490-byte blocks, guest binding and duplicate-record rejection
+PASS embedded payload stays immutable, copies only guest, binds fresh nonces and releases memory on reset/error
+PASS scripted Download Play receiver: bootstrap/menu/game, retries, duplicate ACKs, large transfers, wrap, cancel, timeout and beacon checksums
+PASS seven distinct scripted receivers reuse one bound payload, survive both boot disconnects/loss/wrap, reject duplicates and preserve the completed count on retry
+PASS station port-1 acknowledgements with nonzero leftover data and response-counted idle handoffs
+PASS delayed receiver readiness, short dummy liveness and complete resumed station/game transfer
+PASS station failure preserves menu progress and exact failed phase instead of showing bootstrap 99 percent
+PASS menu choice may wait over a minute with valid replies, then download; silence still times out, including clock wrap
+PASS full bootstrap/menu/game transfer without either final reply, with loss and timer wrap
+PASS guest boots after one terminator and no final ACK; host completes after selected receiver leaves
+PASS guest boot disconnect with send backpressure, lost replies and timer wrap
+PASS disconnect cannot complete incomplete data, an unassociated terminator queue or a failed terminator send
+PASS only selected receiver departure completes handoff, including the silence-deadline frame
+PASS full name-request fallback, bootstrap flags 00/01/80/81, loss/wrap, reassociation and exact guest bytes; port-zero cannot ACK station data
+PASS short dummy replies preserve liveness without advancing transfer or defeating the progress timeout
+PASS Python-built bundle with the compiled native guest parses in C++
+Download Play portable tests passed. No stock-firmware boot claim.
+PASS departed station handoff requires all reconstructed bytes, final terminator and hardware drain; early disconnection cannot complete a download
+PASS only missing active receivers trigger transport slowdown; stalled reception recovers with every byte preserved
+PASS 2/8/17 ms Download Play service: one and seven receivers, reconstruction, loss/queue rejection, reconnecting AIDs, shared payload and preserved two/32-send acknowledgements
+PASS early signed managers stay alive until every firmware launch is complete
+PASS mixed short-only and extended-only firmware name requests share the gather barrier; signed managers receive only the reference short request
+PASS one vs seven receivers: 913 vs 2353 wire packets; seven with loss 2770; 640 shared game packets
+PASS 2 mixed firmware wire profiles, both documented counter layouts, concurrent cohorts, exact files and AID remaps
+PASS 3 mixed firmware wire profiles, both documented counter layouts, concurrent cohorts, exact files and AID remaps
+PASS 4 mixed firmware wire profiles, both documented counter layouts, concurrent cohorts, exact files and AID remaps
+PASS 5 mixed firmware wire profiles, both documented counter layouts, concurrent cohorts, exact files and AID remaps
+PASS 6 mixed firmware wire profiles, both documented counter layouts, concurrent cohorts, exact files and AID remaps
+PASS 7 mixed firmware wire profiles, both documented counter layouts, concurrent cohorts, exact files and AID remaps
+PASS early firmware receivers receive name requests immediately; the signature barrier still waits for every selected association and all name fragments
+PASS per-MAC reconnects, independent ACK/loss/duplicate handling, failed-guest retry, seven-guest beacon and smaller group
+PASS beacon and packet budgets agree; former budget predicts the observed 97% boundary
+PASS receiver completion survives old requests/duplicate Done, sends final command, and awaits reassociation
+PASS signed-startup departure needs GotAll and a queued Final for the selected peer; early, failed and unrelated departures cannot advance
+PASS missing signed-station reconnect becomes retryable after 60 seconds, including clock wrap; initial discovery remains open
+PASS independent beacon-sized receiver reconstructs 5 startup blocks and both exact CPU images
+PASS actual DSWiFi dispatcher: stock REPLY source MAC, ordinary framing, invalid client IDs release locks and interrupts
+PASS actual ARM9 Download Play telemetry and drain check require both terminal completion and an empty queue
+Ran 3 tests in 0.411s
+scenario,guests,window_ms,wire_packets,shared_boot_packets,shared_game_packets,saved_duplicate_packets
+clean,1,3244,1320,0,0,0
+clean,2,22596,1534,6,838,1263
+clean,3,26182,1740,6,838,2695
+clean,4,29702,1947,6,838,4297
+clean,5,33174,2152,6,838,6072
+clean,6,36662,2358,6,838,8011
+clean,7,40150,2564,6,838,10123
+all-loss,1,3510,1383,0,0,0
+all-loss,2,25580,1698,6,843,1274
+all-loss,3,30462,1984,6,842,2718
+all-loss,4,35390,2273,6,844,4343
+all-loss,5,41564,2644,6,845,6146
+all-loss,6,46672,2944,6,845,8145
+all-loss,7,50858,3187,6,880,10346
+one-weak,7,42246,2670,6,838,10123
+late-receiver,7,53548,3306,6,882,9011
+PASS production payload: all bytes reconstructed for one through seven receivers, loss, one weak receiver, late reconnects, actual masks and single-command airtime
+PASS late RSA/menu-size/game-size control ACKs survive idle polls after a real command was queued, with exact reconstructed files
+PASS actual manager menu request proves queued RSA acceptance when the separate RSA ACK was lost
+PASS unsolicited size ACK cannot advance a control state before its size command was queued
+PASS adaptive pacing preserves 4/2 ms single-guest minima and budgets airtime for every polled receiver
+PASS adaptive pacing rate-limits slowdown and caps the interval under sustained missing replies
+PASS adaptive pacing recovers only after sustained protocol progress and ignores isolated late replies
+PASS adaptive pacing remains correct across the 32-bit millisecond timer wrap
+PASS ARM7 nested transmit flush cannot consume the empty stop marker or advance read beyond write
+PASS ARM7 interrupt at transmit dispatch cannot consume a different packet with a stale frame type
+PASS ARM7 busy and interrupt-context queue paths preserve IME and keep queued commands intact
+PASS actual ARM7 Download Play credit survives hardware retries and releases exactly once at final completion
+PASS pending old command IRQ cannot release or overwrite a queued Download Play command; retry exhaustion reports failure
+PASS actual ARM7 queued and in-flight cancellation drain the old AP exactly once before rehosting
+PASS actual ARM7 leaving an ordinary game room discards stale commands without fabricating a Download Play completion
+Ran 3 tests in 1.752s
+PASS station codec: independent C++ decoding, token boundaries, long runs, distant/overlapping matches, random bytes, truncation, bounds and output canaries
+PASS compressed Download Play payload: complete decoded layout validation, host binding and CRC after decompression, repeat binding, immutable resource, every other guest byte identical and release
+PASS Download Play cadence: 2 ms service / 16 ms UI, delayed-work reset and 32-bit clock wrap
+PASS actual ARM9 queue stores independent recipient/timing policy per frame, preserves bytes and ordinary game polling, and rejects invalid/full sends
+PASS actual ARM9 native reply omits private AID/padding, preserves the native port bytes and FCS sizing, rejects bad/full sends, and leaves normal guest replies unchanged
+PASS actual ARM9 Download Play producer allows one unfinished command and backpressures 1000 extra attempts without flooding or queue rejections
+PASS actual ARM9 Download Play cancellation mode and failed allocation cannot claim a transmit credit
+PASS actual ARM7 queued recipient masks, independent reply slots and timing survive retries and disconnects
+PASS actual ARM7 CMD polls only associated guest AIDs and allocates matching reply slots
+PASS firmware timing matches the station capture; station/game timing is restored without losing stock RX filters
+PASS actual ARM7 association: wire AID, rates, reassociation, malformed and unauthenticated requests
+PASS actual ARM7: Download Play retains regular CF-Ack and empty replies; ordinary host/client/idle filters remain scoped
+PASS actual ARM7 active-power policy inhibits post-beacon automatic sleep and preserves unrelated control bits
+PASS actual ARM7 RX: zero/negative DMA lengths, odd/wrapped copies, empty records, corrupt lengths and adjacent TX cursors
+PASS reliable SDK transport, eight endpoints, maximum objects, loss, duplicate, corruption and backpressure
