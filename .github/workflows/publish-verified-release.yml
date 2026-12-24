@@ -1,0 +1,41 @@
+name: Publish verified v0.1.0 release
+on:
+  push:
+    branches:
+      - 'release-assets/v0.1.0'
+    paths:
+      - '.github/workflows/publish-verified-release.yml'
+permissions:
+  contents: write
+concurrency:
+  group: publish-v0.1.0
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: 'v0.1.0'
+      SOURCE_COMMIT: '27581498a8eb7f49bbd21c7b1fb85a8b1ffa4580'
+      ASSET: 'DS-Download-Play-SDK-v0.1.0-homebrew.zip'
+      ASSET_SHA256: '0bfb085642f575ee42e20e6686d6d05c2f9c46b97acce6a061a5562cc6c6ff20'
+      TITLE: 'DS Download Play SDK v0.1.0'
+    steps:
+      - name: Verify and publish the reviewed resource-free homebrew
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha | grep -Fx "$SOURCE_COMMIT"
+          for file in "$ASSET" SHA256SUMS.txt RELEASE_NOTES.md; do
+            gh api --method GET -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/.release/$file" -f ref="$GITHUB_SHA" > "$file"
+          done
+          printf '%s  %s\n' "$ASSET_SHA256" "$ASSET" | sha256sum -c -
+          mkdir checked
+          unzip -q "$ASSET" -d checked
+          (cd checked && sha256sum -c ../SHA256SUMS.txt)
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite."
+            exit 1
+          fi
+          gh release create "$TAG" "$ASSET" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$SOURCE_COMMIT" --title "$TITLE" --notes-file RELEASE_NOTES.md
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,tagName,assets
